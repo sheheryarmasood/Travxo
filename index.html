@@ -529,19 +529,25 @@ if('IntersectionObserver' in window){
   function start(){ if(raf||reduce)return; last=0; raf=requestAnimationFrame(frame); }
   function stop(){ if(raf)cancelAnimationFrame(raf); raf=0; }
 
-  if(!size())return;
-  seed();
-  if(reduce){                              // one considered still frame
-    sweep=w*0.62;
-    for(var i=0;i<dots.length;i++){ var d=dots[i]; d.seen=d.x<sweep; }
-    draw();
-  } else start();
-
+  /* Layout may not be measurable yet on a cold network load, so never give up
+     on a single failed measurement — retry until the canvas has a real box. */
+  var lastW=0,lastH=0,started=false;
+  function ready(){
+    if(!size())return;                     // not laid out yet; a later call will catch it
+    if(started && Math.abs(w-lastW)<2 && Math.abs(h-lastH)<2)return;
+    lastW=w; lastH=h;
+    seed();
+    if(reduce){                            // one considered still frame
+      sweep=w*0.62;
+      for(var i=0;i<dots.length;i++){ var d=dots[i]; d.seen=d.x<sweep; }
+      draw();
+    } else if(!started){ started=true; start(); }
+  }
+  ready();
+  window.addEventListener('load',ready);
+  if(window.ResizeObserver)new ResizeObserver(ready).observe(cv);
   var rt;
-  window.addEventListener('resize',function(){
-    clearTimeout(rt);
-    rt=setTimeout(function(){ if(size()){ seed(); if(reduce)draw(); } },180);
-  });
+  window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(ready,180); });
   document.addEventListener('visibilitychange',function(){
     if(document.hidden)stop(); else if(onScreen)start();
   });

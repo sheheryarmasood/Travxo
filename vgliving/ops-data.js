@@ -9,14 +9,14 @@
 const PORTFOLIO = {
   company: {
     name: 'VG Living',
-    legal: 'VoraG Living Inc.',
+    legal: 'VG Living Inc.',
     phone: '+1 (XXX) XXX-XXXX',
     phoneDial: '+1XXXXXXXXXX',
     careEmail: 'care@example.com',
     rentEmail: 'rent@example.com',
     ownerEmail: 'contact@example.com',
     // Threshold above which a repair cannot proceed without owner sign-off.
-    // Confirm the real number with Asad — this is a placeholder.
+    // Placeholder value — set to the client's actual sign-off limit.
     approvalThreshold: 500
   },
 

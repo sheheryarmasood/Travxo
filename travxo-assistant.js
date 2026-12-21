@@ -383,10 +383,40 @@
     });
   }
 
+  function mailtoHandoff() {
+    var body = 'Workflow audit request\n\n' +
+      'Name: ' + (A.name || '') + '\n' +
+      'Business: ' + (A.business || '') + '\n' +
+      'Contact: ' + (A.contact || '') + '\n' +
+      'Industry: ' + (A.industry || '') + '\n' +
+      'Size: ' + (A.size || 'not given');
+    var href = 'mailto:' + CFG.EMAIL +
+      '?subject=' + encodeURIComponent('Workflow audit request \u2014 ' + (A.business || A.name || '')) +
+      '&body=' + encodeURIComponent(body);
+    thinking(false);
+    say('One last step, ' + (A.name || 'there') + '. Tap below to send your details \u2014 ' +
+        'it opens your email app with everything already filled in.' +
+        '<br><br>Or just call or text ' + tel() + '.', 'bot');
+    clearFoot();
+    var wrap = el('div', 'tvx-chips');
+    var a = document.createElement('a');
+    a.className = 'tvx-chip go';
+    a.href = href;
+    a.style.textDecoration = 'none';
+    a.innerHTML = 'Send my request \u2192';
+    wrap.appendChild(a);
+    foot.appendChild(wrap);
+  }
+
   function submit() {
     if (sent) { return; }
     sent = true;
     thinking(true);
+
+    // No Web3Forms key configured yet: hand off to email, as the page form does.
+    if (!CFG.ACCESS_KEY || CFG.ACCESS_KEY.indexOf('PASTE_YOUR') !== -1) {
+      return setTimeout(mailtoHandoff, 450);
+    }
 
     var body = {
       access_key: CFG.ACCESS_KEY,

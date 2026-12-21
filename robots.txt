@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# The demo pages carry <meta name="robots" content="noindex,follow">.
+# They must stay crawlable so Google can read that tag - do not Disallow them.
+
 Sitemap: https://travxo.com/sitemap.xml

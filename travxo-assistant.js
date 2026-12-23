@@ -23,7 +23,7 @@
      CONFIG
      ------------------------------------------------------------ */
   var CFG = {
-    ACCESS_KEY: 'PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE',
+    ACCESS_KEY: '693bdedf-0d77-49d7-a445-970b8b5ca1db',
     SUBJECT: 'New lead from the Travxo site assistant',
     BRAND: '#ec3013',
     INK: '#201e1d',
